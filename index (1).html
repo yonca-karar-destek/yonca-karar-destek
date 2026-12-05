@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/jpeg;base64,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"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YONCA — Karar Destek Sistemi</title>
+<style>
+:root{--bg:#0b1120;--card:#0f172a;--card2:#0a1020;--line:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--em:#10b981;--am:#f59e0b;--rose:#f43f5e;--sky:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.96);border-bottom:1px solid var(--line);padding:10px 14px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto}
+.brand{display:flex;gap:10px;align-items:center}
+.brand h1{margin:0;font-size:20px;letter-spacing:.18em;color:#34d399}
+.brand p{margin:0;font-size:11px;color:var(--mut)}
+.alpha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.alpha .lab{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:12px}
+.alpha .lab b{color:#34d399}
+.alpha input[type=range]{width:170px;accent-color:#10b981}
+button{font:inherit;cursor:pointer}
+.pre{border:0;border-radius:8px;padding:6px 10px;font-size:12px;background:#1e293b;color:#e2e8f0}
+.pre.on{background:rgba(16,185,129,.2);outline:1px solid rgba(16,185,129,.5);color:#6ee7b7}
+nav{max-width:1200px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav button{white-space:nowrap;border:0;border-radius:8px;padding:8px 12px;background:rgba(30,41,59,.8);color:#cbd5e1;font-size:13px}
+nav button.on{background:#059669;color:#fff}
+#banner{background:#451a03;border-bottom:1px solid #92400e;color:#fde68a;font-size:12px;padding:6px 14px;text-align:center}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.card h3{margin:0 0 8px;font-size:13px;color:#cbd5e1}
+.sub{font-size:12px;color:var(--mut);margin:0 0 10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi .t{font-size:12px;color:var(--mut)}
+.kpi .v{font-size:26px;font-weight:700;margin:2px 0}
+.kpi .v small{font-size:12px;font-weight:400;color:var(--mut)}
+.kpi .s{font-size:12px;color:var(--mut)}
+.em{color:#34d399}.am{color:#fbbf24}.ro{color:#fb7185}.mu{color:var(--mut)}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.item .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.bar{height:8px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%}
+svg{width:100%;height:auto;display:block}
+.mapbox{background:#020617;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--mut);text-align:left;font-weight:600;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:5px 6px;border-bottom:1px solid rgba(30,41,59,.6);vertical-align:top}
+.scroll{overflow-x:auto}
+input[type=number],input[type=text],textarea{background:#020617;border:1px solid #334155;border-radius:6px;color:var(--tx);padding:5px 6px;font:inherit}
+input[type=number]{width:74px}
+input.nm{width:140px}
+input.co{width:84px}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size:11px}
+.btn{border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:7px 11px;font-size:12px}
+.btn.g{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.15);color:#6ee7b7}
+.btn.r{border-color:rgba(244,63,94,.5);background:rgba(244,63,94,.12);color:#fda4af}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:600}
+.p-ex{background:#78350f;color:#fde68a}.p-ok{background:#064e3b;color:#a7f3d0}.p-cal{background:#1e3a8a;color:#bfdbfe}
+.box{background:#0b1d17;border:1px solid #065f46;border-radius:12px;padding:12px;font-size:13px;margin-bottom:14px}
+.warn{background:#2a1215;border:1px solid #7f1d1d;border-radius:12px;padding:10px;font-size:13px;color:#fecaca;margin-bottom:12px}
+code,.f{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#020617;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.fl{display:block;margin:4px 0;padding:6px 8px}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.params label{font-size:11px;color:var(--mut);display:block}
+.params input{width:100%}
+a{color:#7dd3fc;word-break:break-all}
+.flow{stroke-dasharray:6 4;animation:dash 18s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}
+.logo{width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain;padding:2px}
+.tag{font-size:10px;letter-spacing:.12em;color:#86efac;margin:0}
+.ph1{background:#7f1d1d;color:#fecaca}.ph2{background:#78350f;color:#fde68a}.ph3{background:#0c4a6e;color:#bae6fd}
+.prow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(30,41,59,.7)}
+.rk{width:26px;height:26px;border-radius:99px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.hint{font-size:12px;color:#6ee7b7;margin:0 0 8px}
+@media(max-width:640px){.kpi .v{font-size:22px}.alpha input[type=range]{width:130px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <img class="logo" alt="YONCA logosu" src="data:image/jpeg;base64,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"/>
+      <div><h1>YONCA</h1><p class="tag">DAYANIŞMA · KAPSAYICILIK · SOSYAL ADALET</p><p id="subtitle"></p></div>
+    </div>
+    <div class="alpha">
+      <div>
+        <div class="lab"><span>Eşitlik ağırlığı (α)</span><b class="alphaVal">0.50</b></div>
+        <input class="alphaS" type="range" min="0" max="1" step="0.05" value="0.5" />
+      </div>
+      <div>
+        <button class="pre" data-a="0">Saf Maliyet</button>
+        <button class="pre on" data-a="0.5">Dengeli</button>
+        <button class="pre" data-a="0.85">Sosyal Adalet</button>
+      </div>
+    </div>
+  </div>
+  <nav id="tabs">
+    <button data-t="overview" class="on">1. Genel Bakış</button>
+    <button data-t="map">2. Harita</button>
+    <button data-t="analysis">3. Eşitlik &amp; Maliyet</button>
+    <button data-t="data">4. Veri Girişi</button>
+    <button data-t="method">5. Kaynaklar</button>
+  </nav>
+</header>
+<div id="banner">ÖRNEK VERİ: Nüfus, yoksulluk, moloz ve kapasite değerleri temsilidir, gerçek saha verisi değildir. Kaynak ve varsayımlar için "Kaynaklar" sekmesine bakın.</div>
+
+<main>
+  <section id="panel-overview" class="panel on">
+    <div class="grid4" id="kpis"></div>
+    <div class="card"><h2 class="em">Moloz geri dönüşüm tesisleri</h2><p class="sub" id="rubSub"></p><div id="rubCards"></div></div>
+    <div class="card"><h2 class="am">Acil yardım merkezleri</h2><p class="sub" id="aidSub"></p><div id="aidCards"></div><div id="uncov"></div></div>
+  </section>
+
+  <section id="panel-map" class="panel">
+    <div class="card">
+      <h2>Mekânsal akış haritası</h2>
+      <p class="sub" style="margin:0 0 6px"><b style="color:#e2e8f0">Amaç:</b> maliyeti düşük tutarken yoksul mahalleleri geride bırakmamak.</p>
+      <p class="hint">Bir mahalleye dokunun veya tıklayın: nüfus, moloz, yoksulluk ve atamalar aşağıda görünür.</p>
+      <div class="alpha" style="margin-bottom:10px"><div style="flex:1;min-width:220px"><div class="lab"><span>Eşitlik ağırlığı α (kaydırın, harita anında değişir)</span><b class="alphaVal">0.50</b></div><input class="alphaS" type="range" min="0" max="1" step="0.05" value="0.5" style="width:100%"/></div><div id="mapSel" class="mu" style="font-size:12px"></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="pre on" data-l="both">Her iki katman</button>
+        <button class="pre" data-l="rubble">Sadece moloz</button>
+        <button class="pre" data-l="aid">Sadece yardım</button>
+      </div>
+      <div class="mapbox"><svg id="map" viewBox="0 0 900 540"></svg></div>
+      <div id="nodeInfo" class="box" style="margin:12px 0 0"></div>
+      <p class="sub" style="margin-top:8px">Harita bir koordinat izdüşümüdür (sokak haritası değildir). Mesafeler kuş uçuşu × dolambaç katsayısıdır.</p>
+    </div>
+  </section>
+
+  <section id="panel-analysis" class="panel">
+    <div class="card">
+      <h2>Eşitliği artırırsak moloz taşıma maliyeti ne kadar artar?</h2>
+      <p class="sub">α = 0 (saf maliyet) → α = 1 (saf eşitlik). Her α için model yeniden çözülür. Grafiğe dokunarak veya sürükleyerek α'yı değiştirebilirsiniz. Eğri basamaklıdır: α değişse de aynı çözüm bir süre en iyi kalır.</p>
+      <svg id="sweep" viewBox="0 0 900 340"></svg>
+    </div>
+    <div class="card scroll">
+      <h3>Senaryo tablosu</h3>
+      <table><thead><tr><th>α</th><th>Seçilen moloz tesisleri</th><th>Taşıma maliyeti (bin ton·km)</th><th>Artış</th><th>Kırılgan mahalle yükü</th><th>Yük azalışı</th><th>Salınan CO₂e (t)</th><th>Engellenen CO₂e (t)</th><th>Karbon kazancı (t)</th></tr></thead><tbody id="scn"></tbody></table>
+    </div>
+  </section>
+
+  <section id="panel-data" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <div><h2>Veri girişi ve parametreler</h2><p class="sub" style="margin:0">Her değişiklikte model yeniden çalışır. Mahalle adı, konum ve sayıları kendi şehrinize göre değiştirebilirsiniz.</p></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn g" id="addRow">+ Mahalle ekle</button><button class="btn r" id="resetBtn">Varsayılana sıfırla</button></div>
+      </div>
+      <div class="params" id="params"></div>
+      <div class="scroll"><table><thead id="dataHead"></thead><tbody id="dataBody"></tbody></table></div>
+      <details style="margin-top:12px"><summary class="mu" style="cursor:pointer">CSV ile toplu veri (kopyala / yapıştır)</summary>
+        <p class="sub" style="margin-top:8px">Sütunlar: ad, enlem, boylam, moloz (bin ton), nüfus (bin), yoksulluk (1-10), moloz adayı (1/0), moloz kapasitesi, yardım adayı (1/0), yardım kapasitesi (bin kişi). Ayırıcı: virgül, noktalı virgül veya sekme.</p>
+        <textarea id="csv"></textarea>
+        <div style="display:flex;gap:6px;margin-top:6px"><button class="btn" id="csvOut">Mevcut veriyi CSV yap</button><button class="btn g" id="csvIn">CSV'den yükle</button></div>
+        <p id="csvMsg" class="sub" style="margin-top:6px"></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="panel-method" class="panel">
+    <div class="box"><b>"Veriler nereden?" sorusuna kısa cevap:</b> Mahalle adları ve konumları gerçek Halep mahalleleridir (koordinatlar yaklaşıktır, doğrulanmalıdır). Nüfus, yoksulluk skoru, moloz tonajı ve kapasite değerleri <b>örnek (temsili) varsayımlardır</b>; modelin davranışını göstermek için yazılmıştır. Gerçek uygulamada bu sütunlar aşağıdaki kaynaklardan doldurulur ve araç "Veri Girişi" sekmesinden güncellenir. Taşıma emisyon faktörü ise yayımlanmış bir kaynaktan alınmıştır.</div>
+    <div class="card scroll">
+      <h2>Veri ve varsayım kaydı</h2>
+      <table><thead><tr><th>Parametre</th><th>Uygulamadaki değer</th><th>Durum</th><th>Dayanak / doldurulacağı kaynak</th></tr></thead><tbody id="srcBody"></tbody></table>
+    </div>
+    <div class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <img alt="YONCA logosu" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFoAVUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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jL8P/CFpZ+ILQrcW62itvuAp+eLGecqSQPUCgD3Xwdr9h4p8K6Z4i0yQPaajbJcREHoGGcH3ByD7itavnr9iePxxoXg/UPB/jLw1q+lRWU3n6bLd25RWjkJ3xgnuG+bH+0fSvoWgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAMbxhM0GkIwuntVe7t45JUk2FUaVQ3zduCeay49XTTJ9TNvfTarY21qsq5fzGWckgRBx1LccHJB+orqpoopozHNGkiHqrLkH8DSR28EcYijhjSMHIVVAAP0oA5HQ7rWLizvNKlu7hdVhVLu3luIinmgnLIQRygcMvHRWXvSPrF9P4biv1a5judbkVbWGEeY9rERywA6sEDMTzyQK7HYu4NtG4DGcc4oEcY24RRtGFwOn0oA4yXVNVvPD1jDa3b2mqRailrOZY8byoJG9TyFddpPfDcU2PXr67stfmVprWW1uraHyW6wMRHvXOOQcnnuDmu1McZbcUXOc5x39aDHGc5RTuwTx1+tAHKajfS2figvc3sk0D3EUUMVtdgNDuCja8PVgWOdwycHoAKrLq2tpcavaIZJzcXcsVhN5eVtSoG4P7AfOM9TkeldVNptrLqkGoun+kQIyIwx0brnuelWgigEBQMnJwOtAHEX+ranJoei2lhNdyX72Md5cSxRGRjhBtVsDgO/X2DV1en6kl7okWp28MjiSHzBCMb845Tn+IHI+tXFjjU5VFXgDgY4HQUqIqDCKFHXAGKAMzWrudfCd9fRpLaTrYySqrY3xN5ZIBxkZB+vSsPSvEFxHa32oays9vPBbJJDYkgl4yBtcEfedmO04+6cD3PXsoZSrAEEYIPemtDExBaNSR0yOn+cD8qAOJtdX1SDw5rttfTXYv4bGS8gmlhMbcoSyqCOiPwPYrVm3/tj7LqElvc3lhamy/dzanIrFJ/7w5JC46574wOtdc8cbnLorcFeRng9RSlVK7SAVPGMcUAcdba99j0bURELma+hZI4ka5+1K8kgwgRhyeRkjAIAzjFFjqGpJod3Gbi7kvtHcTE3MfltdwYJG4Y7jeuf7yZrrYra3hQJFBFGoO4KqAAH14708xoSSUUkjBOOo9KAOct7nUR/Yc9xcOr6heM8kQI2pGYJGWP8MLk9yCah8PXKXkq3Woa1NDqRuXR7LzwqphiBH5ff5QDnqeucV1RRTt+UfL93jp9KYbeAz+eYY/OAx5m0bsemetAHLWmqzpbadNdXwRJNZu4JHkYAGNTcbVJPYbV/IVqT3rPr9pHb3Ie2ksJ5MIwKsyvEAc+2T+dakttbyx+XLBFImd21kBGfXFLHBDEqrHEiKowoVQAB6CgDkvAmrajqX2JtXae1kewjktonI/0oFRvlJH8Wf4ewIPOeOp+0yf2iLT7JN5fleZ9o48vOcbOud3fpjHepRFGNuEUbPu8fd+npT6AOT8V3z2Gq/ap71zaRQoxt7e7EcyHcctsP+sBGABnscAk02+u0k1LVxqWuzaUbQgWqJKEHl+Wrebg/wCsyxYYOR8uMZrqpLeCWRJJIY3dPuMyglfoe1EtvBK6PLDHIyHKMyglT7elAHGanqV9HaWOpahctGv9npNPaQXQgmWTqzBG++O20ngjHJNaN7Nqi+IIdMgncW2oj7SsxOHt0j2+YgB/vZTHpuf0FdFLbwTMjywxyMhyhZQSp9vSn7V3Bto3DgHHNAHHQ69cv4mF2TdnSZJzYKPJPkgjgTb8YyZMp16EVq+GdTS4m1C2uL6N7iPUJ4442kG8IDwAOuAK2vKj2bPLXb/dxx+VMFpaifzxbQibOfMCDd+fWgDnfGmo36zQaZpL3KXW03UjwQmTCr9xGwOA7cH2VqhutUt9S1HR5JNSm0+zubCeZlFx5J8xWiG1j6ruYY+tdaFUMWAGTwTjmopbO0mAEttDIFJIDRg4J69aAOPl1e9k0BbOC7u5prq8kt7a8gi3ym3U/NMABgkD5Q2ME7T3q1a69JLZaJNdT/ZZftzWt8Jf3fzLDISCD0BIVh9RXVBEBBCLlRgHHQelMmtreZSs0EUik7iHQEE+vNAHL+KL9m1rTo4L3/RpbWeT5L8W6sQ8YB3c7sZPHvVnV7Yyanooi1G/SO5cxuIrptrKsLsOnU5A571uPY2TxpG9pbsifcUxghfoMcVMscahQqKAn3QB936elADgMADJP1ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=" style="width:150px;border-radius:14px;background:#fff"/>
+      <div style="flex:1;min-width:240px">
+        <h2>YONCA kimin için?</h2>
+        <p class="sub" style="margin-bottom:6px"><b>Kullanıcılar:</b> afet/savaş sonrası belediyeler ve yerel yönetimler, afet yönetimi kurumları (ör. AFAD), BM ajansları (UNDP moloz programları, UN-Habitat), insani yardım kuruluşları (Kızılay, IOM vb.), yeniden yapılanma planlamacıları.</p>
+        <p class="sub" style="margin-bottom:6px"><b>Kimin yararına:</b> etkilenen halk, özellikle yoksul ve kırılgan mahalleler. Model maliyetle birlikte onların yükünü de görünür kılar.</p>
+        <p class="sub" style="margin:0"><b>Nasıl yayılır:</b> STK'lar ve kamu için ücretsiz/açık kaynak araç; belediyeler ve fon veren kurumlar (Dünya Bankası, kalkınma ajansları) için veri kalibrasyonu, eğitim ve kuruluma özel destek hizmeti.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- VERİ ---------- */
+const DEFAULT_N = [
+  {id:'M1',name:'Al-Sakhour',lat:36.2150,lon:37.1850,rubble:420,pop:65,pov:8,candRubble:true,capRubble:1600,candAid:true,capAid:168},
+  {id:'M2',name:'Hanano',lat:36.2280,lon:37.1980,rubble:380,pop:72,pov:6,candRubble:true,capRubble:1550,candAid:true,capAid:180},
+  {id:'M3',name:'Bustan al-Qasr',lat:36.1910,lon:37.1480,rubble:310,pop:58,pov:8,candRubble:false,capRubble:0,candAid:true,capAid:132},
+  {id:'M4',name:'Al-Shaar',lat:36.2040,lon:37.1720,rubble:350,pop:60,pov:7,candRubble:true,capRubble:1500,candAid:false,capAid:0},
+  {id:'M5',name:'Salaheddine',lat:36.1830,lon:37.1350,rubble:290,pop:55,pov:9,candRubble:true,capRubble:1450,candAid:true,capAid:162},
+  {id:'M6',name:'Eski Halep (Old City)',lat:36.1990,lon:37.1610,rubble:460,pop:40,pov:9,candRubble:false,capRubble:0,candAid:false,capAid:0},
+  {id:'M7',name:'Tariq al-Bab',lat:36.2120,lon:37.2050,rubble:340,pop:68,pov:10,candRubble:true,capRubble:1500,candAid:true,capAid:174},
+  {id:'M8',name:'Al-Ansari',lat:36.1760,lon:37.1420,rubble:210,pop:45,pov:7,candRubble:true,capRubble:1400,candAid:true,capAid:144},
+  {id:'M9',name:'Sheikh Maqsoud',lat:36.2230,lon:37.1580,rubble:260,pop:62,pov:6,candRubble:false,capRubble:0,candAid:true,capAid:138},
+  {id:'M10',name:'Al-Fardous',lat:36.1850,lon:37.1590,rubble:240,pop:50,pov:7,candRubble:false,capRubble:0,candAid:false,capAid:0}
+];
+const DEFAULT_P = {city:'Halep', pR:3, pA:3, detour:1.25, rmax:4.5, ef:0.07};
+let N = JSON.parse(JSON.stringify(DEFAULT_N));
+let P = Object.assign({}, DEFAULT_P);
+let alpha = 0.5, layer = 'both', sel = null, hov = null;
+
+/* ---------- MODEL ---------- */
+/*MODEL_START*/
+const sum = a => a.reduce((s,x)=>s+x,0);
+function dist(a,b){
+  if(a===b) return 0.5;
+  const R=6371, rad=Math.PI/180;
+  const dLat=(b.lat-a.lat)*rad, dLon=(b.lon-a.lon)*rad;
+  const x=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)**2;
+  return Math.max(0.5, 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*P.detour);
+}
+function combos(arr,k){
+  const out=[]; if(k<1||arr.length<k) return out;
+  (function rec(s,c){ if(c.length===k){out.push(c.slice());return;} for(let i=s;i<arr.length;i++){c.push(arr[i]);rec(i+1,c);c.pop();} })(0,[]);
+  return out;
+}
+function nComb(n,k){ let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return Math.round(r); }
+const BB_LIMIT=300000;
+let M={rub:null,aid:null,msg:'',exact:true,cache:{}};
+
+/* Model 1 alt problemi: E <= T altında min W (kapasiteli tekli atama, dal-sınır) */
+function solveCPMP(set,D,w,ord,T){
+  const n=ord.length;
+  const allow=ord.map(i=>set.map((_,j)=>j).filter(j=>w[i]*D[i][j]<=T+1e-9).sort((a,b)=>D[i][a]-D[i][b]));
+  if(allow.some(x=>!x.length)) return null;
+  const suf=new Array(n+1).fill(0);
+  for(let t=n-1;t>=0;t--){ const i=ord[t]; suf[t]=suf[t+1]+N[i].rubble*D[i][allow[t][0]]; }
+  const load=set.map(()=>0), cur=new Array(n); let best=Infinity,bestA=null,nodes=0,cut=false;
+  const rec=(t,W)=>{
+    if(cut) return; if(++nodes>BB_LIMIT){cut=true;return;}
+    if(W+suf[t]>=best-1e-9) return;
+    if(t===n){best=W;bestA=cur.slice();return;}
+    const i=ord[t], r=N[i].rubble;
+    for(const j of allow[t]) if(load[j]+r<=set[j].capRubble+1e-9){ load[j]+=r; cur[t]=j; rec(t+1,W+r*D[i][j]); load[j]-=r; }
+  };
+  rec(0,0);
+  if(cut) M.exact=false;
+  if(!bestA) return null;
+  const loads=set.map(()=>0), asg=[]; let E=0;
+  ord.forEach((i,t)=>{ const j=bestA[t]; loads[j]+=N[i].rubble; E=Math.max(E,w[i]*D[i][j]); asg.push({from:N[i],to:set[j],dist:D[i][j],tons:N[i].rubble}); });
+  return {set,W:best,E,asg,loads};
+}
+/* ε-kısıt: bir tesis kümesi için Pareto noktaları */
+function rubbleFrontier(set){
+  if(sum(set.map(f=>f.capRubble))<sum(N.map(n=>n.rubble))) return [];
+  const D=N.map(a=>set.map(f=>dist(a,f))), w=N.map(a=>a.pov/10);
+  const ord=N.map((_,i)=>i).sort((a,b)=>N[b].rubble-N[a].rubble);
+  const T=[...new Set(N.flatMap((a,i)=>set.map((f,j)=>Math.round(w[i]*D[i][j]*1e9)/1e9)))].sort((a,b)=>a-b);
+  const out=[]; let t=T.length-1;
+  while(t>=0){
+    const r=solveCPMP(set,D,w,ord,T[t]); if(!r) break;
+    out.push(r);
+    let k=-1; for(let q=t-1;q>=0;q--) if(T[q]<r.E-1e-9){k=q;break;}
+    t=k;
+  }
+  return out;
+}
+/* Model 2: verilen merkez kümesi ve α için kesin atama (ağırlık sırasıyla artırıcı yol) */
+function aidFlow(set,al){
+  /* Öncelik: 1) α ağırlıklı kapsama en büyük (α arttıkça yoksul mahallelerin ağırlığı artar), 2) kişi·km en küçük, 3) kapasite aşılmaz */
+  const n=N.length, m=set.length, K=1000;
+  const D=N.map(a=>set.map(h=>dist(a,h)));
+  const popT=sum(N.map(x=>x.pop)), avgPov=popT?sum(N.map(x=>x.pop*x.pov))/popT:1;
+  const wq=N.map(a=>(1-al)+al*(avgPov?a.pov/avgPov:1));
+  const V=n+m+2, S=n+m, T=n+m+1, G=[...Array(V)].map(()=>[]), link=[];
+  const add=(u,v,c,w)=>{ const e={v,c,w,r:G[v].length}; G[u].push(e); G[v].push({v:u,c:0,w:-w,r:G[u].length-1}); return e; };
+  N.forEach((a,i)=>add(S,i,a.pop,-K*wq[i]));
+  N.forEach((a,i)=>set.forEach((h,j)=>{ if(D[i][j]<=P.rmax+1e-9) link.push({i,j,e:add(i,n+j,1e12,D[i][j])}); }));
+  set.forEach((h,j)=>add(n+j,T,h.capAid,0));
+  for(let it=0;it<2000;it++){
+    const dd=new Array(V).fill(Infinity), pv=new Array(V).fill(-1), pe=new Array(V).fill(-1); dd[S]=0;
+    for(let k=0;k<V;k++){ let ch=false;
+      for(let u=0;u<V;u++){ if(dd[u]===Infinity) continue; const gu=G[u];
+        for(let ei=0;ei<gu.length;ei++){ const e=gu[ei]; if(e.c>1e-9&&dd[u]+e.w<dd[e.v]-1e-12){dd[e.v]=dd[u]+e.w;pv[e.v]=u;pe[e.v]=ei;ch=true;} } }
+      if(!ch) break; }
+    if(!(dd[T]<-1e-12)) break;
+    let f=Infinity; for(let v=T;v!==S;v=pv[v]) f=Math.min(f,G[pv[v]][pe[v]].c);
+    for(let v=T;v!==S;v=pv[v]){ const e=G[pv[v]][pe[v]]; e.c-=f; G[v][e.r].c+=f; }
+  }
+  const cov={}, served=set.map(()=>0), nb=set.map(()=>0), routes=[]; let pkm=0, wcov=0;
+  N.forEach(a=>cov[a.id]=0);
+  for(const L of link){ const f=1e12-L.e.c; if(f>1e-9){ const a=N[L.i]; cov[a.id]+=f; served[L.j]+=f; nb[L.j]++; pkm+=f*D[L.i][L.j]; wcov+=f*wq[L.i]; routes.push({from:set[L.j],to:a,dist:D[L.i][L.j],people:f}); } }
+  const totalServed=sum(served);
+  const reason={}; N.forEach((a,i)=>{ if(cov[a.id]<a.pop-1e-6) reason[a.id]=set.some((h,j)=>D[i][j]<=P.rmax+1e-9)?'yakındaki merkezler dolu':(f1(P.rmax)+' km içinde merkez yok'); });
+  return {set,served,nb,routes,cov,reason,totalServed,totalPop:popT,Cn:popT?totalServed/popT:0,pkm,obj:-K*wcov+pkm};
+}
+function recompute(){
+  M={rub:null,aid:null,msg:'',exact:true,cache:{}};
+  const cR=N.filter(n=>n.candRubble&&n.capRubble>0), cA=N.filter(n=>n.candAid&&n.capAid>0);
+  if(nComb(cR.length,P.pR)>3000||nComb(cA.length,P.pA)>3000){ M.msg='Aday sayısı çok fazla. Aday sayısını veya p değerini azaltın.'; return; }
+  let pts=[]; for(const c of combos(cR,P.pR)) pts=pts.concat(rubbleFrontier(c));
+  pts.sort((a,b)=>a.W-b.W||a.E-b.E);
+  const front=[]; let minE=Infinity; for(const x of pts){ if(x.E<minE-1e-9){front.push(x);minE=x.E;} }
+  if(!front.length) M.msg+='Moloz katmanı için uygun çözüm yok (aday sayısı p\'den az veya toplam kapasite moloza yetmiyor). ';
+  else M.rub={all:front,Wmin:Math.min(...front.map(x=>x.W)),Wmax:Math.max(...front.map(x=>x.W)),Emin:Math.min(...front.map(x=>x.E)),Emax:Math.max(...front.map(x=>x.E))};
+  const sets=combos(cA,P.pA);
+  if(!sets.length) M.msg+='Yardım katmanı için yeterli aday merkez yok. ';
+  else M.aid={sets};
+}
+function pickR(a){
+  const R=M.rub; if(!R) return null; const wr=(R.Wmax-R.Wmin)||1, er=(R.Emax-R.Emin)||1;
+  let best=null,bz=Infinity;
+  for(const x of R.all){ const z=(1-a)*(x.W-R.Wmin)/wr+a*(x.E-R.Emin)/er; if(z<bz-1e-12){bz=z;best=x;} }
+  return best;
+}
+function pickA(a){
+  if(!M.aid) return null; const key=a.toFixed(4); if(M.cache[key]) return M.cache[key];
+  let best=null;
+  for(const set of M.aid.sets){ const x=aidFlow(set,a); if(!best||x.obj<best.obj-1e-9) best=x; }
+  return M.cache[key]=best;
+}
+const CRUSH=3.2, AVOID=7.75; /* kg CO2e/ton: BEIS/Defra geri dönüştürülmüş agrega işleme; birincil (ocak) agrega */
+function carbon(r){ const tot=sum(N.map(n=>n.rubble)); const tr=r.W*P.ef, cr=tot*CRUSH, av=tot*AVOID; return {tr,cr,em:tr+cr,av,net:av-tr-cr}; }
+/*MODEL_END*/
+
+/* ---------- YARDIMCILAR ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0 = x => x.toLocaleString('tr-TR',{maximumFractionDigits:0});
+const f1 = x => x.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2 = x => x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = x => '%'+f1(x);
+
+function view(a){
+  const r=pickR(a), q=pickA(a), r0=pickR(0);
+  return {rub:r,aid:q,rub0:r0};
+}
+
+/* ---------- GENEL BAKIŞ ---------- */
+function renderOverview(){
+  $('subtitle').textContent = 'Sürdürülebilir Yeniden İnşa ve Acil Yardım Karar Destek Sistemi';
+  document.title = 'YONCA — '+P.city+' Karar Destek Sistemi';
+  if(M.msg){ $('kpis').innerHTML='<div class="warn" style="grid-column:1/-1">'+esc(M.msg)+'</div>'; $('rubCards').innerHTML=''; $('aidCards').innerHTML=''; $('uncov').innerHTML=''; return; }
+  const v=view(alpha), r=v.rub, a=v.aid, r0=v.rub0;
+  const dW=r0.W?(r.W-r0.W)/r0.W*100:0, dE=r0.E?(r0.E-r.E)/r0.E*100:0;
+  const C=carbon(r);
+  $('kpis').innerHTML=`
+   <div class="kpi"><div class="t">Kırılgan mahalle yükü</div><div class="v em">${dE>=0?'-':'+'}${f1(Math.abs(dE))}<small>%</small></div><div class="s">${f2(r0.E)} → ${f2(r.E)}</div><div class="s">En dezavantajlı mahallenin yükü (yoksulluk × mesafe)</div></div>
+   <div class="kpi"><div class="t">Karbon kazancı</div><div class="v em">%${f0(C.av?C.net/C.av*100:0)} <small>daha az emisyon</small></div></div>`;
+  $('rubSub').textContent = 'p = '+P.pR+' tesis · seçim: '+r.set.map(f=>f.name).join(', ');
+  $('aidSub').textContent = 'p = '+P.pA+' merkez · R_max = '+f1(P.rmax)+' km';
+  $('rubCards').innerHTML = r.set.map((f,i)=>{
+    const u=f.capRubble?r.loads[i]/f.capRubble*100:0, k=r.asg.filter(x=>x.to===f).length;
+    return `<div class="item"><div class="r"><span class="em">${esc(f.name)}</span><span class="mu">${f0(r.loads[i])} / ${f0(f.capRubble)} bin ton</span></div>
+      <div class="mu" style="font-size:12px;margin-top:4px">${k} mahalleden moloz alıyor · doluluk ${pct(u)}</div>
+      <div class="bar"><i style="width:${Math.min(100,u)}%;background:#10b981"></i></div></div>`;}).join('');
+  $('aidCards').innerHTML = a.set.map((h,i)=>{
+    const u=h.capAid?a.served[i]/h.capAid*100:0;
+    return `<div class="item"><div class="r"><span class="am">${esc(h.name)}</span><span class="mu">${f0(a.served[i])} / ${f0(h.capAid)} bin kişi</span></div>
+      <div class="mu" style="font-size:12px;margin-top:4px">${a.nb[i]} mahalleye hizmet veriyor · kapasite kullanımı ${pct(u)}</div>
+      <div class="bar"><i style="width:${Math.min(100,u)}%;background:#f59e0b"></i></div></div>`;}).join('');
+  const un=N.filter(n=>n.pop>0&&a.cov[n.id]<n.pop-1e-6).map(n=>({n,c:a.cov[n.id]/n.pop*100})).sort((x,y)=>x.c-y.c);
+  $('uncov').innerHTML = un.length?`<h3 style="margin-top:12px">Tam kapsanmayan mahalleler</h3><div class="mu" style="font-size:12px">`+un.map(x=>`${esc(x.n.name)}: ${pct(x.c)} (${a.reason[x.n.id]})`).join('<br/>')+`</div>`:'<div class="em" style="font-size:12px;margin-top:10px">Tüm mahalleler tam kapsanıyor.</div>';
+}
+
+/* ---------- HARİTA ---------- */
+function projector(w,h,pad){
+  const lats=N.map(n=>n.lat), lons=N.map(n=>n.lon);
+  const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+  const kx=Math.cos((minLat+maxLat)/2*Math.PI/180);
+  const sx=Math.max((maxLon-minLon)*kx,1e-4), sy=Math.max(maxLat-minLat,1e-4);
+  const s=Math.min((w-2*pad)/sx,(h-2*pad)/sy), ox=(w-sx*s)/2, oy=(h-sy*s)/2;
+  return (lat,lon)=>({x:ox+(lon-minLon)*kx*s, y:h-oy-(lat-minLat)*s});
+}
+function renderMap(){
+  const svg=$('map'); if(M.msg){svg.innerHTML='';$('nodeInfo').textContent=M.msg;return;}
+  const v=view(alpha), r=v.rub, a=v.aid, W=900,H=540, pr=projector(W,H,80);
+  const rIds=new Set(r.set.map(f=>f.id)), aIds=new Set(a.set.map(h=>h.id)), foc=sel||hov;
+  const seg=(p1,p2,off)=>{const dx=p2.x-p1.x,dy=p2.y-p1.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy*off,ny=ux*off;
+    return {x1:p1.x+ux*16+nx,y1:p1.y+uy*16+ny,x2:p2.x-ux*18+nx,y2:p2.y-uy*18+ny};};
+  let lines='';
+  if(layer==='both'||layer==='rubble') for(const x of r.asg){ if(x.from===x.to) continue;
+    const s=seg(pr(x.from.lat,x.from.lon),pr(x.to.lat,x.to.lon),-4), dim=foc&&foc!==x.from.id&&foc!==x.to.id;
+    lines+=`<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke="#10b981" stroke-width="2" class="flow" opacity="${dim?.12:.9}" marker-end="url(#aE)"/>`; }
+  if(layer==='both'||layer==='aid') for(const x of a.routes){ if(x.from===x.to) continue;
+    const s=seg(pr(x.from.lat,x.from.lon),pr(x.to.lat,x.to.lon),4), dim=foc&&foc!==x.from.id&&foc!==x.to.id;
+    lines+=`<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3" opacity="${dim?.12:.95}" marker-end="url(#aA)"/>`; }
+  $('mapSel').innerHTML='Moloz tesisleri: <b class="em">'+r.set.map(f=>esc(f.name)).join(', ')+'</b><br/>Yardım merkezleri: <b class="am">'+a.set.map(h=>esc(h.name)).join(', ')+'</b>';
+  let nodes='';
+  for(const n of N){
+    const p=pr(n.lat,n.lon), rad=8+Math.sqrt(n.rubble)/2.2, col=n.pov>=9?'#f43f5e':(n.pov>=8?'#fb923c':'#38bdf8'), isF=foc===n.id;
+    nodes+=`<g style="cursor:pointer" data-id="${esc(n.id)}">
+      <circle cx="${p.x}" cy="${p.y}" r="${rad+6}" fill="transparent"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${rad}" fill="${col}" fill-opacity=".25" stroke="${isF?'#fff':col}" stroke-width="${isF?3:2}"/>
+      ${rIds.has(n.id)&&layer!=='aid'?`<rect x="${p.x-9}" y="${p.y-9}" width="18" height="18" rx="4" fill="#10b981" stroke="#064e3b" stroke-width="2"/>`:''}
+      ${aIds.has(n.id)&&layer!=='rubble'?`<polygon points="${p.x},${p.y-11} ${p.x+11},${p.y} ${p.x},${p.y+11} ${p.x-11},${p.y}" fill="#f59e0b" fill-opacity=".9" stroke="#78350f" stroke-width="1.5"/>`:''}
+
+      <text x="${p.x}" y="${p.y+rad+15}" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${esc(n.name)}</text></g>`;
+  }
+  const legend=`<g transform="translate(14,14)"><rect width="330" height="92" rx="10" fill="#0f172a" fill-opacity=".92" stroke="#1e293b"/>
+    <rect x="12" y="12" width="12" height="12" rx="3" fill="#10b981"/><text x="32" y="23" fill="#cbd5e1" font-size="12">Moloz tesisi (ok: mahalle → tesis)</text>
+    <polygon points="18,34 24,40 18,46 12,40" fill="#f59e0b"/><text x="32" y="44" fill="#cbd5e1" font-size="12">Yardım merkezi (ok: merkez → mahalle)</text>
+    <circle cx="18" cy="62" r="5" fill="#f43f5e"/><circle cx="34" cy="62" r="5" fill="#fb923c"/><circle cx="50" cy="62" r="5" fill="#38bdf8"/>
+    <text x="64" y="66" fill="#cbd5e1" font-size="12">Yoksulluk: yüksek → düşük</text>
+    <text x="12" y="84" fill="#94a3b8" font-size="11">Daire boyutu = moloz miktarı</text></g>`;
+  const r0=v.rub0, dW=r0.W?(r.W-r0.W)/r0.W*100:0, dE=r0.E?(r0.E-r.E)/r0.E*100:0;
+  const info=`<g transform="translate(${W-14-300},14)"><rect width="300" height="78" rx="10" fill="#0f172a" fill-opacity=".92" stroke="#1e293b"/>
+    <text x="12" y="22" fill="#e2e8f0" font-size="13" font-weight="700">Eşitlik ağırlığı α = ${alpha.toFixed(2)}</text>
+    <text x="12" y="44" fill="#fbbf24" font-size="12">Taşıma maliyeti: ${f0(r.W)} bin ton·km (${dW>=0?'+':''}${f1(dW)}%)</text>
+    <text x="12" y="64" fill="#34d399" font-size="12">Kırılgan mahalle yükü: ${f2(r.E)} (${dE>=0?'−':'+'}${f1(Math.abs(dE))}%)</text></g>`;
+  svg.innerHTML=`<defs><marker id="aE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#10b981"/></marker>
+    <marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#f59e0b"/></marker></defs>`+lines+nodes+legend+info;
+  renderInfo(v);
+}
+function renderInfo(v){
+  const box=$('nodeInfo'), id=sel||hov, n=N.find(x=>x.id===id);
+  if(!n){ box.innerHTML='<span class="mu">Bir mahalleye dokunun veya tıklayın.</span>'; return; }
+  const r=v.rub,a=v.aid, ra=r.asg.find(x=>x.from===n), ar=a.routes.filter(x=>x.to===n), c=n.pop?a.cov[n.id]/n.pop*100:0;
+  let h=`<b style="font-size:15px">${esc(n.name)}</b><div class="mu" style="margin:2px 0 8px">Moloz: <b class="tx">${f0(n.rubble)} bin ton</b> · Nüfus: <b>${f0(n.pop)} bin</b> · Yoksulluk: <b>${n.pov}/10</b> · Koordinat: ${n.lat}, ${n.lon}</div>`;
+  h+=`<div class="em">Moloz yönü: ${ra.from===ra.to?esc(n.name)+' tesisine kendi içinde gidiyor':esc(n.name)+' → '+esc(ra.to.name)} (${f1(ra.dist)} km · kırılgan yük ${f2(n.pov/10*ra.dist)})</div>`;
+  h+=`<div class="am">Yardım: ${ar.length?ar.map(x=>(x.from===x.to?esc(n.name)+' (kendi merkezi)':esc(x.from.name)+' → '+esc(n.name))+' · '+f0(x.people)+' bin kişi · '+f1(x.dist)+' km').join('<br/>'):'Kapsam dışı ('+a.reason[n.id]+')'}</div>`;
+  h+=`<div style="margin-top:4px">Bu mahallenin yardım kapsaması: <b>${pct(c)}</b>${a.reason[n.id]&&c>0?' ('+a.reason[n.id]+')':''}</div>`;
+  const ri=r.set.indexOf(n), ai=a.set.indexOf(n);
+  if(ri>=0) h+=`<div class="em" style="margin-top:4px">Bu mahalle bir moloz tesisi: ${f0(r.loads[ri])} / ${f0(n.capRubble)} bin ton</div>`;
+  if(ai>=0) h+=`<div class="am" style="margin-top:4px">Bu mahalle bir yardım merkezi: ${f0(a.served[ai])} / ${f0(n.capAid)} bin kişi</div>`;
+  box.innerHTML=h;
+}
+
+/* ---------- ANALİZ ---------- */
+const SW={w:900,h:340,pl:60,pr:30,pt:34,pb:48};
+function renderAnalysis(){
+  if(M.msg){ $('sweep').innerHTML=''; $('scn').innerHTML=''; return; }
+  const alphas=[]; for(let i=0;i<=20;i++) alphas.push(i/20);
+  const r0=pickR(0);
+  const pts=alphas.map(a=>{const r=pickR(a);return {a,dW:r0.W?(r.W-r0.W)/r0.W*100:0,dE:r0.E?(r0.E-r.E)/r0.E*100:0};});
+  const {w,h,pl,pr,pt,pb}=SW, maxY=Math.max(20,Math.ceil(Math.max(...pts.map(p=>Math.max(p.dW,p.dE)))/10)*10);
+  const X=a=>pl+a*(w-pl-pr), Y=v=>h-pb-Math.max(0,v)/maxY*(h-pt-pb);
+  const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p.a).toFixed(1)+' '+Y(p[k]).toFixed(1)).join(' ');
+  let grid=''; for(let g=0;g<=maxY+1e-9;g+=maxY/4) grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(g)}" y2="${Y(g)}" stroke="#1e293b"/><text x="${pl-8}" y="${Y(g)+4}" text-anchor="end" fill="#94a3b8" font-size="11">${f0(g)}%</text>`;
+  let ticks=''; for(let t=0;t<=1.0001;t+=.25) ticks+=`<text x="${X(t)}" y="${h-pb+18}" text-anchor="middle" fill="#94a3b8" font-size="11">${t.toFixed(2)}</text>`;
+  const cur=pts.reduce((b,p)=>Math.abs(p.a-alpha)<Math.abs(b.a-alpha)?p:b,pts[0]);
+  $('sweep').innerHTML=`<rect x="${pl}" y="${pt}" width="${w-pl-pr}" height="${h-pt-pb}" fill="transparent"/>`+grid+ticks+`<line x1="${X(alpha)}" x2="${X(alpha)}" y1="${pt}" y2="${h-pb}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="2"/>
+   <path d="${path('dE')}" fill="none" stroke="#10b981" stroke-width="2.5"/><path d="${path('dW')}" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+   <circle cx="${X(alpha)}" cy="${Y(cur.dW)}" r="5" fill="#f59e0b"/><circle cx="${X(alpha)}" cy="${Y(cur.dE)}" r="5" fill="#10b981"/>
+   <text x="${Math.min(X(alpha)+8,w-pr-150)}" y="${pt+14}" fill="#e2e8f0" font-size="12">α=${alpha.toFixed(2)} · maliyet +${f1(cur.dW)}% · yük −${f1(cur.dE)}%</text>
+   <text x="${w/2}" y="${h-6}" text-anchor="middle" fill="#cbd5e1" font-size="12">Eşitlik ağırlığı α (dokunun / sürükleyin)</text>
+   <g font-size="12" fill="#cbd5e1"><rect x="${pl}" y="10" width="12" height="12" fill="#f59e0b"/><text x="${pl+18}" y="21">Taşıma maliyeti artışı</text>
+   <rect x="${pl+170}" y="10" width="12" height="12" fill="#10b981"/><text x="${pl+188}" y="21">Kırılgan mahalle yükü azalışı</text></g>`;
+  const rows=[0,0.25,0.5,0.75,1]; if(!rows.some(x=>Math.abs(x-alpha)<1e-9)) rows.push(alpha); rows.sort((x,y)=>x-y);
+  $('scn').innerHTML=rows.map(a=>{const r=pickR(a),dW=r0.W?(r.W-r0.W)/r0.W*100:0,dE=r0.E?(r0.E-r.E)/r0.E*100:0;
+    return `<tr style="${Math.abs(a-alpha)<1e-9?'background:rgba(16,185,129,.12)':''}"><td><b>${a.toFixed(2)}</b></td><td>${r.set.map(f=>esc(f.name)).join(', ')}</td><td>${f0(r.W)}</td><td class="am">${dW>=0?'+':''}${f1(dW)}%</td><td>${f2(r.E)}</td><td class="em">${dE>=0?'-':'+'}${f1(Math.abs(dE))}%</td><td>${f0(carbon(r).em)}</td><td>${f0(carbon(r).av)}</td><td class="em">${f0(carbon(r).net)}</td></tr>`;}).join('');
+}
+/* ---------- VERİ GİRİŞİ ---------- */
+function renderParams(){
+  $('params').innerHTML=`
+   <div><label>Şehir adı</label><input type="text" value="${esc(P.city)}" data-p="city"/></div>
+   <div><label>Moloz tesisi sayısı (p)</label><input type="number" min="1" max="6" value="${P.pR}" data-p="pR"/></div>
+   <div><label>Yardım merkezi sayısı (p)</label><input type="number" min="1" max="6" value="${P.pA}" data-p="pA"/></div>
+   <div><label>Dolambaç katsayısı</label><input type="number" step="0.05" min="1" value="${P.detour}" data-p="detour"/></div>
+   <div><label>Yardım yarıçapı R_max (km)</label><input type="number" step="0.5" min="0.5" value="${P.rmax}" data-p="rmax"/></div>
+   <div><label>Emisyon faktörü (kg CO₂e/ton·km)</label><input type="number" step="0.005" min="0" value="${P.ef}" data-p="ef"/></div>`;
+}
+function renderTable(){
+  $('dataHead').innerHTML='<tr><th>Mahalle adı</th><th>Enlem</th><th>Boylam</th><th>Moloz (bin ton)</th><th>Nüfus (bin)</th><th>Yoksulluk (1-10)</th><th>Moloz adayı</th><th>Tesis kap. (bin ton)</th><th>Yardım adayı</th><th>Yardım kap. (bin kişi)</th><th></th></tr>';
+  $('dataBody').innerHTML=N.map((n,i)=>`<tr>
+   <td><input class="nm" type="text" value="${esc(n.name)}" data-i="${i}" data-k="name"/></td>
+   <td><input class="co" type="number" step="0.001" value="${n.lat}" data-i="${i}" data-k="lat"/></td>
+   <td><input class="co" type="number" step="0.001" value="${n.lon}" data-i="${i}" data-k="lon"/></td>
+   <td><input type="number" value="${n.rubble}" data-i="${i}" data-k="rubble"/></td>
+   <td><input type="number" value="${n.pop}" data-i="${i}" data-k="pop"/></td>
+   <td><input type="number" min="1" max="10" value="${n.pov}" data-i="${i}" data-k="pov" style="width:60px"/></td>
+   <td><input type="checkbox" ${n.candRubble?'checked':''} data-i="${i}" data-k="candRubble"/></td>
+   <td><input type="number" value="${n.capRubble}" data-i="${i}" data-k="capRubble"/></td>
+   <td><input type="checkbox" ${n.candAid?'checked':''} data-i="${i}" data-k="candAid"/></td>
+   <td><input type="number" value="${n.capAid}" data-i="${i}" data-k="capAid"/></td>
+   <td><button class="btn r" data-del="${i}" title="Sil">✕</button></td></tr>`).join('');
+}
+function renderSources(){
+  const rows=[
+   ['Mahalle adları ve konum','10 Halep mahallesi; enlem/boylam girilmiş','<span class="pill p-cal">Kalibre edilecek</span>','Mahalle adları gerçektir; koordinatlar yaklaşıktır. OpenStreetMap veya Google Haritalar ile doğrulanmalı.'],
+   ['Nüfus (bin kişi)','Mahalle başına 40–72 bin','<span class="pill p-ex">Örnek varsayım</span>','Doldurulacağı kaynak: UN-Habitat Aleppo City Profile (2014), mahalle düzeyi analiz. <a href="https://unhabitat.org/knowledge/publications/aleppo-city-profile">unhabitat.org/knowledge/publications/aleppo-city-profile</a>'],
+   ['Yoksulluk skoru (1–10)','6–10 (takas gösterimi için ayarlandı)','<span class="pill p-ex">Örnek varsayım</span>','Kalibrasyon önerisi: UNOSAT mahalle bazında hasarlı bina yüzdesi (konut alanları) ve UN-Habitat barınma analizi. <a href="https://data.humdata.org/dataset/42b79c5a-c203-4c62-b39d-41d43d102a88">HDX: Percentage of buildings damaged in the city of Aleppo</a>'],
+   ['Moloz miktarı (bin ton)','210–460 bin ton/mahalle (toplam 3.260)','<span class="pill p-ex">Örnek varsayım</span>','Yöntem önerisi: UNEP, hasarlı/yıkık yapı alanı × 1 ton/m² (Gaza için kullanılan ortalama). Hasarlı yapı sayıları: UNOSAT Halep 2016, 35.722 etkilenen yapı (4.773 yıkık, 14.680 ağır, 16.269 orta). <a href="https://www.unep.org/node/38531">UNEP debris</a> · <a href="https://data.humdata.org/dataset/8f0f21d7-34db-4906-b5f3-287dfd0117e4">HDX UNOSAT</a>'],
+   ['Tesis kapasitesi (bin ton)','1.400–1.600 bin ton/tesis','<span class="pill p-ex">Örnek varsayım</span>','Karşılaştırma: Musul merkezi yaklaşık 25.000 ton ayrıştırdı (yarısı kırılıp agregaya çevrildi); UNDP Suriye programı dört vilayette 570.000 ton temizliyor. Kapasite birimi ve süre belirtilmeli. <a href="https://www.unep.org/news-and-stories/press-release/mosuls-recovery-moves-towards-circular-economy">UNEP Musul</a> · <a href="https://www.undp.org/syria/blog/clearing-way-syrias-recovery">UNDP Suriye</a>'],
+   ['Yardım merkezi kapasitesi (bin kişi)','132–180','<span class="pill p-ex">Örnek varsayım</span>','Senaryo parametresi; saha verisiyle değiştirilmeli.'],
+   ['Dolambaç katsayısı','1,25','<span class="pill p-ex">Örnek varsayım</span>','Kuş uçuşu mesafeyi yol mesafesine çevirir. Gerçek yol ağı (OSM) ile değiştirilebilir.'],
+   ['Emisyon faktörü','0,07 kg CO₂e/ton·km','<span class="pill p-ok">Kaynaklı</span>','GLEC Framework, ağır yük karayolu taşımacılığı: kuyudan tekerleğe 0,07; yalnız egzoz (TTW) 0,058; kamyon <40 t 0,075; HGV >20 t 0,092–0,112 kg CO₂e/ton·km. Suriye’ye özgü değildir; aralık duyarlılık analizi için kullanılmalı. <a href="https://www.climatiq.io/data/emission-factor/23e6a84f-ab1a-41e4-8974-e51776c37abb">GLEC (Climatiq)</a>'],
+   ['Moloz kırma emisyonu','3,2 kg CO₂e/ton','<span class="pill p-ok">Kaynaklı</span>','BEIS/Defra dönüşüm faktörleri: geri dönüştürülmüş agrega (kapalı döngü) yaklaşık 3,195 kg CO₂e/ton; ayrıştırma, işleme ve satış noktasına taşımayı kapsar. İngiltere verisidir; Suriye için doğrulanmalı. <a href="https://www.climatiq.io/data/emission-factor/4ec5fc15-074f-45ca-93f6-9d0f1cd47b23">BEIS (Climatiq)</a>'],
+   ['Engellenen emisyon','7,75 kg CO₂e/ton','<span class="pill p-ok">Kaynaklı</span>','Geri dönüştürülmüş agrega ocaktan çıkarılan (birincil) agreganın yerine geçtiğinde: BEIS/Defra birincil agrega 7,751 kg CO₂e/ton. Varsayım: molozun tamamı geri dönüştürülüyor. <a href="https://climatiq.io/data/emission-factor/adc17bab-177b-4104-a8b5-56d6dd11833e">BEIS (Climatiq)</a>'],
+   ['Yardım yarıçapı R_max','4,5 km','<span class="pill p-ex">Örnek varsayım</span>','Erişim eşiği; sahada yürüme/araç süresine göre belirlenmeli.'],
+   ['Genel bağlam','—','<span class="pill p-ok">Kaynaklı</span>','Halep nüfusu 2011\'de 3 milyonun üzerindeydi ve nüfusun yaklaşık %40\'ı gayriresmî yerleşimlerde yaşıyordu (UN-Habitat, 2014). Mesafenin geri dönüştürülmüş agreganın çevresel üstünlüğünü belirlediği gösterilmiştir. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8467312/">Materials 14, 5452 (2021)</a>']
+  ];
+  $('srcBody').innerHTML=rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');
+}
+
+/* ---------- OLAYLAR ---------- */
+function renderAll(withTable){
+  recompute(); renderOverview(); renderMap(); renderAnalysis();
+  if(withTable){ renderParams(); renderTable(); }
+}
+function setAlpha(v){
+  alpha=v; document.querySelectorAll('.alphaS').forEach(x=>x.value=v); document.querySelectorAll('.alphaVal').forEach(x=>x.textContent=v.toFixed(2));
+  document.querySelectorAll('.pre[data-a]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.a-v)<1e-9));
+  renderOverview(); renderMap(); renderAnalysis();
+}
+document.querySelectorAll('.alphaS').forEach(x=>x.addEventListener('input',e=>setAlpha(parseFloat(e.target.value))));
+(function(){ const sv=$('sweep'); let drag=false;
+  const go=e=>{ const b=sv.getBoundingClientRect(); const x=(e.clientX-b.left)/b.width*SW.w; let a=(x-SW.pl)/(SW.w-SW.pl-SW.pr); a=Math.max(0,Math.min(1,Math.round(a*20)/20)); if(Math.abs(a-alpha)>1e-9) setAlpha(a); };
+  sv.style.touchAction='none'; sv.style.cursor='pointer';
+  sv.addEventListener('pointerdown',e=>{drag=true; go(e);}); sv.addEventListener('pointermove',e=>{ if(drag) go(e); });
+  window.addEventListener('pointerup',()=>drag=false); })();
+document.querySelectorAll('.pre[data-a]').forEach(b=>b.addEventListener('click',()=>setAlpha(+b.dataset.a)));
+document.querySelectorAll('.pre[data-l]').forEach(b=>b.addEventListener('click',()=>{
+  layer=b.dataset.l; document.querySelectorAll('.pre[data-l]').forEach(x=>x.classList.toggle('on',x===b)); renderMap(); }));
+$('tabs').addEventListener('click',e=>{ const t=e.target.dataset.t; if(!t) return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t)); });
+$('map').addEventListener('click',e=>{ const g=e.target.closest('g[data-id]'); sel=g?(sel===g.dataset.id?null:g.dataset.id):null; renderMap(); });
+$('map').addEventListener('mouseover',e=>{ const g=e.target.closest('g[data-id]'); const id=g?g.dataset.id:null; if(id!==hov){hov=id; renderMap();} });
+$('map').addEventListener('mouseleave',()=>{ if(hov){hov=null; renderMap();} });
+$('panel-data').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.p){ const k=t.dataset.p; if(k==='city') P.city=t.value||'Şehir'; else { let v=parseFloat(t.value); if(isNaN(v)) v=DEFAULT_P[k]; if(k==='pR'||k==='pA') v=Math.max(1,Math.min(6,Math.round(v))); P[k]=v; } renderAll(true); return; }
+  if(t.dataset.k!==undefined){ const n=N[+t.dataset.i], k=t.dataset.k;
+    if(k==='name') n.name=t.value||n.id; else if(t.type==='checkbox'){ n[k]=t.checked; if(k==='candRubble'&&t.checked&&!n.capRubble) n.capRubble=1400; if(k==='candAid'&&t.checked&&!n.capAid) n.capAid=144; }
+    else { let v=parseFloat(t.value); if(isNaN(v)) v=0; if(k==='pov') v=Math.max(1,Math.min(10,v)); n[k]=v; }
+    renderAll(true); } });
+$('panel-data').addEventListener('click',e=>{
+  if(e.target.dataset.del!==undefined){ if(N.length<=4) return; N.splice(+e.target.dataset.del,1); sel=null; renderAll(true); } });
+$('addRow').addEventListener('click',()=>{
+  const la=sum(N.map(n=>n.lat))/N.length, lo=sum(N.map(n=>n.lon))/N.length; let k=N.length+1; while(N.some(n=>n.id==='M'+k)) k++;
+  N.push({id:'M'+k,name:'Yeni mahalle '+k,lat:+(la+(Math.random()-.5)*.01).toFixed(4),lon:+(lo+(Math.random()-.5)*.01).toFixed(4),rubble:100,pop:20,pov:5,candRubble:false,capRubble:0,candAid:false,capAid:0});
+  renderAll(true); });
+$('resetBtn').addEventListener('click',()=>{ N=JSON.parse(JSON.stringify(DEFAULT_N)); P=Object.assign({},DEFAULT_P); sel=null; renderAll(true); });
+$('csvOut').addEventListener('click',()=>{
+  $('csv').value=N.map(n=>[n.name,n.lat,n.lon,n.rubble,n.pop,n.pov,n.candRubble?1:0,n.capRubble,n.candAid?1:0,n.capAid].join(';')).join('\n'); $('csvMsg').textContent='Kopyalayıp düzenleyebilirsiniz.'; });
+$('csvIn').addEventListener('click',()=>{
+  const rows=$('csv').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[;\t,]/).map(x=>x.trim()));
+  const out=[];
+  for(const c of rows){ if(c.length<10) continue; const v=c.slice(1).map(Number); if(v.some(isNaN)) continue;
+    out.push({id:'M'+(out.length+1),name:c[0],lat:v[0],lon:v[1],rubble:v[2],pop:v[3],pov:Math.max(1,Math.min(10,v[4])),candRubble:!!v[5],capRubble:v[6],candAid:!!v[7],capAid:v[8]}); }
+  if(out.length<4){ $('csvMsg').textContent='En az 4 geçerli satır gerekli (10 sütun).'; return; }
+  N=out; sel=null; $('csvMsg').textContent=out.length+' mahalle yüklendi.'; renderAll(true); });
+
+renderSources(); renderAll(true);
+</script>
+</body>
+</html>
